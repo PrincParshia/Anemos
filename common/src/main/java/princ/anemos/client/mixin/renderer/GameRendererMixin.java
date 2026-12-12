@@ -26,19 +26,19 @@ public class GameRendererMixin {
                     target = "Lnet/minecraft/world/entity/LivingEntity;getEffect(Lnet/minecraft/core/Holder;)Lnet/minecraft/world/effect/MobEffectInstance;"
             )
     )
-    private static MobEffectInstance returnFakeNightVision(LivingEntity camera, Holder<MobEffect> effect, Operation<MobEffectInstance> original) {
+    private static MobEffectInstance returnFakeNightVision(LivingEntity camera, Holder<MobEffect> effect, Operation<MobEffectInstance> getEffect) {
         if (fakeNightVision().enabled.get()) {
             return new MobEffectInstance(MobEffects.NIGHT_VISION);
         }
-        return original.call(camera, effect);
+        return getEffect.call(camera, effect);
     }
 
     @ModifyReturnValue(method = "nightVisionScale", at = @At("RETURN"))
-    private static float modifyNightVisionScale(float original, LivingEntity camera, float a) {
+    private static float modifyNightVisionScale(float scale, LivingEntity camera, float a) {
         if (fakeNightVision().enabled.get()) {
             DeltaTracker deltaTracker = Minecraft.getInstance().getDeltaTracker();
             return calc(nightVisionScale(), nightVisionScaleState(), fakeNightVision().enabled, fakeNightVision().transition, deltaTracker.getGameTimeDeltaTicks());
         }
-        return original;
+        return scale;
     }
 }

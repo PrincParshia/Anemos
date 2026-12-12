@@ -17,10 +17,10 @@ public class FogRendererMixin {
                     target = "Lnet/minecraft/client/renderer/GameRenderer;nightVisionScale(Lnet/minecraft/world/entity/LivingEntity;F)F"
             )
     )
-    private static float modifyNightVisionFog(float original) {
+    private static float modifyNightVisionScale(float scale) {
         if (fakeNightVision().enabled.get() && !fakeNightVision().fog) {
             return 0.0F;
         }
-        return original;
+        return scale;
     }
 }

@@ -16,18 +16,18 @@ import static princ.anemos.client.Constants.fakeNightVision;
 public class LivingEntityMixin {
 
     @ModifyReturnValue(method = "hasEffect", at = @At(value = "RETURN"))
-    boolean returnFakeNightVision(boolean original, Holder<MobEffect> effect) {
+    boolean returnFakeNightVision(boolean hasEffect, Holder<MobEffect> effect) {
         if (effect == MobEffects.NIGHT_VISION && fakeNightVision().enabled.get()) {
             return true;
         }
-        return original;
+        return hasEffect;
     }
 
     @ModifyReturnValue(method = "getEffect", at = @At("RETURN"))
-    MobEffectInstance returnFakeNightVision(@Nullable MobEffectInstance original, Holder<MobEffect> effect) {
+    MobEffectInstance returnFakeNightVision(@Nullable MobEffectInstance instance, Holder<MobEffect> effect) {
         if (effect == MobEffects.NIGHT_VISION && fakeNightVision().enabled.get()) {
             return new MobEffectInstance(MobEffects.NIGHT_VISION);
         }
-        return original;
+        return instance;
     }
 }

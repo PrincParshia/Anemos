@@ -23,14 +23,14 @@ public class AtmosphericFogEnvironmentMixin {
                     ordinal = 0
             )
     )
-    Object modifyEnvironmentalStart(Object original, FogData fog, Camera camera, ClientLevel level, float renderDistance, DeltaTracker deltaTracker) {
+    Object modifyEnvironmentalStart(Object value, FogData fog, Camera camera, ClientLevel level, float renderDistance, DeltaTracker deltaTracker) {
         if (level.dimension() == Level.NETHER && fog().netherHorizon) {
             float fogEndDistance = 96.0F;
             float fogStartDistance = 10.0F;
             float renderDistanceFogSpan = fogEndDistance - fogStartDistance;
             return renderDistance - renderDistanceFogSpan;
         }
-        return original;
+        return value;
     }
 
     @ModifyExpressionValue(
@@ -41,10 +41,10 @@ public class AtmosphericFogEnvironmentMixin {
                     ordinal = 1
             )
     )
-    Object modifyEnvironmentalEnd(Object original, FogData fog, Camera camera, ClientLevel level, float renderDistance, DeltaTracker deltaTracker) {
+    Object modifyEnvironmentalEnd(Object value, FogData fog, Camera camera, ClientLevel level, float renderDistance, DeltaTracker deltaTracker) {
         if (level.dimension() == Level.NETHER && fog().netherHorizon) {
             return renderDistance;
         }
-        return original;
+        return value;
     }
 }
